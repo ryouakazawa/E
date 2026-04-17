@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: black;
+        color: white;
+        text-align: center;
+        padding: 50px;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        animation: bounce 1.2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(10px); }
+    }
+
+    img {
+        width: 200px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    img:hover {
+        transform: scale(1.1);
+    }
+
+    #letter {
+        opacity: 0;
+        visibility: hidden;
+        margin-top: 30px;
+        padding: 20px;
+        background: #111;
+        border-radius: 10px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        box-shadow: 0 0 15px rgba(255,255,255,0.1);
+        text-align: left;
+        transition: opacity 1s ease;
+    }
+
+    #letter.show {
+        opacity: 1;
+        visibility: visible;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Click ↓</h2>
+
+<img src="e.gif" onclick="startLetter()" alt="Clickable GIF">
+
+<div id="letter">
+    <h3>E is for <b>Eloquence</b> You speak with great eloquence.</h3>
+    <p id="text"></p>
+</div>
+
+    <div class="video-link">
+        <p>There’s something I want you to listen to:</p>
+        <a href="https://www.youtube.com/watch?v=Jn6-TItCazo&list=RDJn6-TItCazo&start_radio=1" target="_blank">
+            Click here to watch
+        </a>
+    </div>
+
+<script>
+const message = `I notice the way your words don’t rush. They arrive exactly when they should, like you’ve already taken the time to understand what you feel before letting it out. And because of that, they don’t just sound good, they mean something. They stay.
+
+There are moments when you say something simple, but it lingers with me longer than it should. Not because it was dramatic, but because it was real. You have this way of putting thoughts into words that makes them feel seen, like you’ve given shape to something that would’ve otherwise stayed unspoken.
+
+And I think that’s what I admire most. It’s not just that you speak well. It’s that you speak with intention. With care. With a kind of clarity that makes people feel understood, even if you’re only talking about yourself.
+
+I don’t know if you realize how rare that is.
+
+But I do. And I notice it every time you open your mouth to say something, even the smallest things.
+
+It’s one of the many reasons I find myself wanting to listen to you, again and again.
+
+I love you and I miss you every day.`;
+
+let index = 0;
+
+function typeWriter() {
+    if (index < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(index);
+        index++;
+        setTimeout(typeWriter, 25);
+    }
+}
+
+function startLetter() {
+    const letter = document.getElementById("letter");
+    letter.classList.add("show");
+
+    if (index === 0) {
+        typeWriter();
+    }
+}
+</script>
+
+</body>
+</html>
